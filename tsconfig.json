@@ -1,0 +1,20 @@
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "rootDir": "./src",
+    "verbatimModuleSyntax": false,
+    "strict": true,
+    "outDir": "dist",
+    "skipLibCheck": true,
+
+    // support process environment variables like process.env
+    "types": ["node"],
+
+    //Decorator support for TypeScript
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  }
+}
