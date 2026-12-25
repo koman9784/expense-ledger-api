@@ -1,4 +1,5 @@
 import Joi from "joi";
+import { uuidSchema } from "../../common/validation";
 
 const accountTypes = ["CASH", "BANK", "CREDIT_CARD", "OTHER"];
 
@@ -31,4 +32,8 @@ export const updateAccountSchema = Joi.object({
 
 export const getAccountsQuerySchema = Joi.object({
     includeInactive: Joi.boolean().default(false),
+});
+
+export const accountIdParamSchema = Joi.object({
+    id: uuidSchema().required(),
 });

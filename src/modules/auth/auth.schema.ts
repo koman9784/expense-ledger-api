@@ -1,4 +1,5 @@
 import Joi from "joi";
+import { uuidSchema } from "../../common/validation";
 
 export const registerSchema = Joi.object({
   name: Joi.string().trim().min(2).max(100).required(),
@@ -13,5 +14,5 @@ export const loginSchema = Joi.object({
 
   password: Joi.string().min(1).max(72).required(),
 
-  deviceId: Joi.string().uuid().required()
+  deviceId: uuidSchema().required()
 });

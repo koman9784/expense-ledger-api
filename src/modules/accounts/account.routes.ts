@@ -13,8 +13,8 @@ import {
     createAccountSchema,
     getAccountsQuerySchema,
     updateAccountSchema,
+    accountIdParamSchema,
 } from "./account.schema";
-import Joi from "joi";
 
 export async function accountRoutes(app: FastifyInstance) {
     app.addHook("preHandler", authPreHandler);
@@ -76,7 +76,15 @@ export async function accountRoutes(app: FastifyInstance) {
     app.get<{ Params: { id: string } }>(
         "/detail/:id",
         async (request, reply) => {
-            const { id } = request.params as { id: string };
+            const { error } = accountIdParamSchema.validate(request.params);
+            if (error) {
+                return reply.code(400).send({
+                    success: false,
+                    message: "Invalid account ID",
+                });
+            }
+
+            const { id } = request.params;
             const userId = request.currentUser!.id;
 
             const account = await getAccountById(userId, id);
@@ -100,7 +108,17 @@ export async function accountRoutes(app: FastifyInstance) {
     app.patch<{ Params: { id: string } }>(
         "/update/:id",
         async (request, reply) => {
-            const { id } = request.params as { id: string };
+            const { error: paramError } = accountIdParamSchema.validate(
+                request.params,
+            );
+            if (paramError) {
+                return reply.code(400).send({
+                    success: false,
+                    message: "Invalid account ID",
+                });
+            }
+
+            const { id } = request.params;
 
             const { error, value } = updateAccountSchema.validate(
                 request.body,
@@ -140,7 +158,15 @@ export async function accountRoutes(app: FastifyInstance) {
     app.delete<{ Params: { id: string } }>(
         "/deactivate/:id",
         async (request, reply) => {
-            const { id } = request.params as { id: string };
+            const { error } = accountIdParamSchema.validate(request.params);
+            if (error) {
+                return reply.code(400).send({
+                    success: false,
+                    message: "Invalid account ID",
+                });
+            }
+
+            const { id } = request.params;
             const userId = request.currentUser!.id;
 
             const account = await deactivateAccount(userId, id);

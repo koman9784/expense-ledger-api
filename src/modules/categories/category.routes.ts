@@ -12,6 +12,7 @@ import {
     createCategorySchema,
     updateCategorySchema,
     getCategoriesQuerySchema,
+    categoryIdParamSchema,
 } from "./category.schema";
 
 import { authPreHandler } from "../auth/auth.middleware";
@@ -65,67 +66,99 @@ export async function categoryRoutes(app: FastifyInstance) {
     });
 
     // Get Category by ID
-    app.get("/detail/:id", async (request, reply) => {
-        const { id } = request.params as { id: string };
-        const userId = request.currentUser!.id;
+    app.get<{ Params: { id: string } }>(
+        "/detail/:id",
+        async (request, reply) => {
+            const { error } = categoryIdParamSchema.validate(request.params);
+            if (error) {
+                return reply.code(400).send({
+                    message: "Invalid category ID",
+                });
+            }
 
-        const category = await getCategoryById(userId, id);
+            const { id } = request.params;
+            const userId = request.currentUser!.id;
 
-        if (!category) {
-            return reply.code(404).send({
-                message: "Category not found",
-            });
-        }
+            const category = await getCategoryById(userId, id);
 
-        return reply.send(category);
-    });
+            if (!category) {
+                return reply.code(404).send({
+                    message: "Category not found",
+                });
+            }
+
+            return reply.send(category);
+        },
+    );
 
     // Update Category
-    app.patch("/update/:id", async (request, reply) => {
-        const { id } = request.params as { id: string };
+    app.patch<{ Params: { id: string } }>(
+        "/update/:id",
+        async (request, reply) => {
+            const { error: paramError } = categoryIdParamSchema.validate(
+                request.params,
+            );
+            if (paramError) {
+                return reply.code(400).send({
+                    message: "Invalid category ID",
+                });
+            }
 
-        const { error, value } = updateCategorySchema.validate(
-            request.body,
-            {
-                abortEarly: false,
-                stripUnknown: true,
-            },
-        );
+            const { id } = request.params;
 
-        if (error) {
-            return reply.code(400).send({
-                message: error.message,
-            });
-        }
+            const { error, value } = updateCategorySchema.validate(
+                request.body,
+                {
+                    abortEarly: false,
+                    stripUnknown: true,
+                },
+            );
 
-        const userId = request.currentUser!.id;
+            if (error) {
+                return reply.code(400).send({
+                    message: error.message,
+                });
+            }
 
-        const category = await updateCategory(userId, id, value);
+            const userId = request.currentUser!.id;
 
-        if (!category) {
-            return reply.code(404).send({
-                message: "Category not found",
-            });
-        }
+            const category = await updateCategory(userId, id, value);
 
-        return reply.send(category);
-    });
+            if (!category) {
+                return reply.code(404).send({
+                    message: "Category not found",
+                });
+            }
+
+            return reply.send(category);
+        },
+    );
 
     // Deactivate Category
-    app.delete("/deactivate/:id", async (request, reply) => {
-        const { id } = request.params as { id: string };
-        const userId = request.currentUser!.id;
+    app.delete<{ Params: { id: string } }>(
+        "/deactivate/:id",
+        async (request, reply) => {
+            const { error } = categoryIdParamSchema.validate(request.params);
+            if (error) {
+                return reply.code(400).send({
+                    message: "Invalid category ID",
+                });
+            }
 
-        const category = await deactivateCategory(userId, id);
+            const { id } = request.params;
+            const userId = request.currentUser!.id;
 
-        if (!category) {
-            return reply.code(404).send({
-                message: "Category not found",
+            const category = await deactivateCategory(userId, id);
+
+            if (!category) {
+                return reply.code(404).send({
+                    message: "Category not found",
+                });
+            }
+
+            return reply.send({
+                message: "Category deactivated successfully",
             });
-        }
-
-        return reply.send({
-            message: "Category deactivated successfully",
-        });
-    });
+        },
+    );
 }
