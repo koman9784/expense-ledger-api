@@ -28,3 +28,7 @@ export const updateAccountSchema = Joi.object({
 
     isActive: Joi.boolean(),
 }).min(1);
+
+export const getAccountsQuerySchema = Joi.object({
+    includeInactive: Joi.boolean().default(false),
+});

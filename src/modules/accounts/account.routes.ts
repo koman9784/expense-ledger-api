@@ -11,6 +11,7 @@ import {
 
 import {
     createAccountSchema,
+    getAccountsQuerySchema,
     updateAccountSchema,
 } from "./account.schema";
 import Joi from "joi";
@@ -47,11 +48,8 @@ export async function accountRoutes(app: FastifyInstance) {
     // GET /api/accounts
     app.get("/list", async (request, reply) => {
         const userId = request.currentUser!.id;
-        const querySchema = Joi.object({
-            includeInactive: Joi.boolean().default(false),
-        });
 
-        const { error, value } = querySchema.validate(request.query);
+        const { error, value } = getAccountsQuerySchema.validate(request.query);
 
         if (error) {
             return reply.code(400).send({
