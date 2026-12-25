@@ -8,6 +8,8 @@ import { AppDataSource } from "./data-source";
 import { authRoutes } from "./modules/auth/auth.routes";
 import { accountRoutes } from "./modules/accounts/account.routes";
 import { categoryRoutes } from "./modules/categories/category.routes";
+import { transactionRoutes } from "./modules/transactions/transaction.routes";
+import { profanityRoutes } from "./modules/profanity/profanity.routes";
 
 const app = Fastify({
     logger: true,
@@ -29,8 +31,16 @@ async function startServer() {
             prefix: "/api/accounts",
         });
 
-        app.register(categoryRoutes, {
+        await app.register(categoryRoutes, {
             prefix: "/api/categories",
+        });
+
+        await app.register(profanityRoutes, {
+            prefix: "/api/profanity",
+        });
+        
+        await app.register(transactionRoutes, {
+            prefix: "/api/transactions",
         });
 
         app.get("/health", async () => {
