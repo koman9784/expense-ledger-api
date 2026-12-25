@@ -1,0 +1,30 @@
+import Joi from "joi";
+
+const accountTypes = ["CASH", "BANK", "CREDIT_CARD", "OTHER"];
+
+export const createAccountSchema = Joi.object({
+    name: Joi.string().max(100).required(),
+
+    accountType: Joi.string()
+        .valid(...accountTypes)
+        .required(),
+
+    initialBalance: Joi.string()
+        .pattern(/^\d{1,12}(\.\d{1,2})?$/)
+        .default("0"),
+
+    currency: Joi.string()
+        .length(3)
+        .uppercase()
+        .default("THB"),
+});
+
+export const updateAccountSchema = Joi.object({
+    name: Joi.string().max(100),
+
+    accountType: Joi.string().valid(...accountTypes),
+
+    currency: Joi.string().length(3).uppercase(),
+
+    isActive: Joi.boolean(),
+}).min(1);

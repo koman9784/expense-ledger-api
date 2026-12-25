@@ -6,6 +6,7 @@ import cookie from "@fastify/cookie";
 
 import { AppDataSource } from "./data-source";
 import { authRoutes } from "./modules/auth/auth.routes";
+import { accountRoutes } from "./modules/accounts/account.routes";
 
 const app = Fastify({
     logger: true,
@@ -21,6 +22,10 @@ async function startServer() {
 
         await app.register(authRoutes, {
             prefix: "/api/auth",
+        });
+
+        await app.register(accountRoutes, {
+            prefix: "/api/accounts",
         });
 
         app.get("/health", async () => {
