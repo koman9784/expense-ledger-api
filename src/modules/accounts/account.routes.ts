@@ -49,7 +49,10 @@ export async function accountRoutes(app: FastifyInstance) {
     app.get("/list", async (request, reply) => {
         const userId = request.currentUser!.id;
 
-        const { error, value } = getAccountsQuerySchema.validate(request.query);
+        const { error, value } = getAccountsQuerySchema.validate(
+            request.query,
+            { abortEarly: false },
+        );
 
         if (error) {
             return reply.code(400).send({
@@ -135,7 +138,7 @@ export async function accountRoutes(app: FastifyInstance) {
 
     // DELETE /api/accounts/:id
     app.delete<{ Params: { id: string } }>(
-        "/delete/:id",
+        "/deactivate/:id",
         async (request, reply) => {
             const { id } = request.params as { id: string };
             const userId = request.currentUser!.id;
