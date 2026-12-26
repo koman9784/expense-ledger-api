@@ -1,6 +1,6 @@
 // src/modules/profanity/profanity.routes.ts
 
-import { FastifyInstance } from "fastify";
+import { FastifyInstance, FastifyReply } from "fastify";
 
 import {
     createProfanity,
@@ -169,7 +169,7 @@ export async function profanityRoutes(
 
 function handleProfanityError(
     error: unknown,
-    reply: any
+    reply: FastifyReply
 ) {
     if (error instanceof Error) {
         switch (error.message) {

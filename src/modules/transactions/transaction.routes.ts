@@ -1,5 +1,5 @@
 
-import type { FastifyInstance, FastifyReply } from "fastify";
+import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 
 import { authPreHandler } from "../auth/auth.middleware";
 
@@ -258,8 +258,8 @@ function sendInvalidTransactionId(reply: FastifyReply) {
 
 function handleTransactionError(
     error: unknown,
-    reply: import("fastify").FastifyReply,
-    request: import("fastify").FastifyRequest,
+    reply: FastifyReply,
+    request: FastifyRequest,
 ) {
     const messages: Record<string, string> = {
         ACCOUNT_NOT_FOUND: "Account not found or inactive",
