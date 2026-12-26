@@ -1,5 +1,6 @@
 import type { FastifyRequest } from "fastify";
-import { ParsedTransactionMultipart, UploadTransactionFile } from "../transaction-attachments/transaction-attachment.types";
+import { ParsedTransactionMultipart } from "../transaction-attachments/transaction-attachment.types";
+import type { UploadTransactionFile } from "./transaction.types";
 
 
 export async function parseTransactionMultipart(

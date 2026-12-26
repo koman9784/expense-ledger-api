@@ -1,20 +1,4 @@
-import { Transaction } from "../../entities/Transaction";
-
-export interface UploadTransactionFile {
-    fileName: string;
-    mimeType: string;
-    buffer: Buffer;
-}
-
-export interface TransactionInput {
-    accountId: string;
-    categoryId: string;
-    transactionType: Transaction["transactionType"];
-    amount: string;
-    transactionDate: string;
-    note?: string | null;
-}
-
+import { TransactionInput, UploadTransactionFile } from "../transactions/transaction.types";
 interface TransactionAttachmentChanges {
     files: UploadTransactionFile[];
     removeAttachmentIds: string[];

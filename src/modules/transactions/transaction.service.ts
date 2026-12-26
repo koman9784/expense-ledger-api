@@ -6,26 +6,14 @@ import { Category } from "../../entities/Category";
 import { maskProfanity } from "../profanity/profanity.util";
 import { getActiveProfanityWords } from "../profanity/profanity.service";
 import { saveTransactionAttachments } from "../transaction-attachments/transaction-attachment.service";
-import { TransactionInput, UpdateTransactionRequest, UploadTransactionFile } from "../transaction-attachments/transaction-attachment.types";
+import { UpdateTransactionRequest } from "../transaction-attachments/transaction-attachment.types";
 import { TransactionAttachment } from "../../entities/TransactionAttachment";
 import { In } from "typeorm";
 import { deleteStoredFiles } from "../transaction-attachments/transaction-attachment.storage";
-
-
-// type TransactionInput = {
-//     accountId: string;
-//     categoryId: string;
-//     transactionType: Transaction["transactionType"];
-//     amount: string;
-//     transactionDate: string;
-//     note?: string | null;
-// };
-
-// export interface UploadTransactionFile {
-//     fileName: string;
-//     mimeType: string;
-//     buffer: Buffer;
-// }
+import type {
+    TransactionInput,
+    UploadTransactionFile,
+} from "./transaction.types";
 
 async function validateRelations(
     manager: typeof AppDataSource.manager,

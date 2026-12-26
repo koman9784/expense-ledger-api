@@ -8,8 +8,8 @@ import { Transaction } from "../../entities/Transaction";
 import { TransactionAttachment } from "../../entities/TransactionAttachment";
 import { AppDataSource } from "../../data-source";
 import { EntityManager } from "typeorm";
-import { UploadTransactionFile } from "./transaction-attachment.types";
 import { saveStoredFile } from "./transaction-attachment.storage";
+import { UploadTransactionFile } from "../transactions/transaction.types";
 
 const attachmentRepository =
     AppDataSource.getRepository(TransactionAttachment);
