@@ -10,6 +10,8 @@ import { accountRoutes } from "./modules/accounts/account.routes";
 import { categoryRoutes } from "./modules/categories/category.routes";
 import { transactionRoutes } from "./modules/transactions/transaction.routes";
 import { profanityRoutes } from "./modules/profanity/profanity.routes";
+import multipart from "@fastify/multipart";
+import { transactionAttachmentRoutes } from "./modules/transaction-attachments/transaction-attachment.routes";
 
 const app = Fastify({
     logger: true,
@@ -22,6 +24,13 @@ async function startServer() {
         console.log("Database connected");
 
         await app.register(cookie);
+
+        await app.register(multipart, {
+            limits: {
+                fileSize: 5 * 1024 * 1024, // 5 MB
+                files: 2,
+            },
+        });
 
         await app.register(authRoutes, {
             prefix: "/api/auth",
@@ -38,7 +47,11 @@ async function startServer() {
         await app.register(profanityRoutes, {
             prefix: "/api/profanity",
         });
-        
+
+        app.register(transactionAttachmentRoutes, {
+            prefix: "/api/transactions/attachment",
+        });
+
         await app.register(transactionRoutes, {
             prefix: "/api/transactions",
         });
