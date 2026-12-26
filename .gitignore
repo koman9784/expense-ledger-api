@@ -25,4 +25,7 @@ pnpm-debug.log*
 *.spec.ts
 *.test.ts
 tests/
+test/
 coverage/
+
+uploads/
