@@ -1,5 +1,6 @@
 import { AppDataSource } from "../../data-source";
 import { Account } from "../../entities/Account";
+import { createPaginatedResponse } from "../../common/pagination";
 
 const accountRepository = AppDataSource.getRepository(Account);
 
@@ -26,17 +27,30 @@ export async function createAccount(
 
 export async function getAccounts(
     userId: string,
-    includeInactive: boolean = false
+    filters: {
+        includeInactive?: boolean;
+        page: number;
+        limit: number;
+    },
 ) {
-    return accountRepository.find({
+    const [data, total] = await accountRepository.findAndCount({
         where: {
             userId,
-            ...(includeInactive ? {} : { isActive: true }),
+            ...(filters.includeInactive ? {} : { isActive: true }),
         },
         order: {
             createdAt: "DESC",
         },
+        skip: (filters.page - 1) * filters.limit,
+        take: filters.limit,
     });
+
+    return createPaginatedResponse(
+        data,
+        filters.page,
+        filters.limit,
+        total,
+    );
 }
 
 export async function getAccountById(

@@ -1,7 +1,10 @@
 // src/modules/profanity/profanity.schema.ts
 
 import Joi from "joi";
-import { uuidSchema } from "../../common/validation";
+import {
+    paginationQueryFields,
+    uuidSchema,
+} from "../../common/validation";
 
 export const createProfanitySchema = Joi.object({
     term: Joi.string()
@@ -27,4 +30,5 @@ export const profanityIdParamSchema = Joi.object({
 export const getProfanityListQuerySchema = Joi.object({
     includeInactive: Joi.boolean()
         .default(false),
+    ...paginationQueryFields(),
 });

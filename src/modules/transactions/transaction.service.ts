@@ -14,6 +14,7 @@ import type {
     TransactionInput,
     UploadTransactionFile,
 } from "./transaction.types";
+import { createPaginatedResponse } from "../../common/pagination";
 
 async function validateRelations(
     manager: typeof AppDataSource.manager,
@@ -163,15 +164,12 @@ export async function getTransactions(
         .take(filters.limit)
         .getManyAndCount();
 
-    return {
+    return createPaginatedResponse(
         data,
-        pagination: {
-            page: filters.page,
-            limit: filters.limit,
-            total,
-            totalPages: Math.ceil(total / filters.limit),
-        },
-    };
+        filters.page,
+        filters.limit,
+        total,
+    );
 }
 
 export async function getTransactionById(

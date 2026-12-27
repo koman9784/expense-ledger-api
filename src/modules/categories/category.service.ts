@@ -1,5 +1,6 @@
 import { AppDataSource } from "../../data-source";
 import { Category } from "../../entities/Category";
+import { createPaginatedResponse } from "../../common/pagination";
 
 const categoryRepository = AppDataSource.getRepository(Category);
 
@@ -29,6 +30,8 @@ export async function getCategories(
     filters: {
         transactionType?: Category["transactionType"];
         includeInactive?: boolean;
+        page: number;
+        limit: number;
     },
 ) {
     const query = categoryRepository
@@ -48,21 +51,18 @@ export async function getCategories(
         });
     }
 
-    return query.orderBy("category.createdAt", "DESC").getMany();
+    const [data, total] = await query
+        .orderBy("category.createdAt", "DESC")
+        .skip((filters.page - 1) * filters.limit)
+        .take(filters.limit)
+        .getManyAndCount();
 
-    /* Repository Find */
-    // return categoryRepository.find({
-    //     where: {
-    //         userId,
-    //         ...(filters.transactionType
-    //             ? { transactionType: filters.transactionType }
-    //             : {}),
-    //         ...(!filters.includeInactive ? { isActive: true } : {}),
-    //     },
-    //     order: {
-    //         createdAt: "DESC",
-    //     },
-    // });
+    return createPaginatedResponse(
+        data,
+        filters.page,
+        filters.limit,
+        total,
+    );
 }
 
 export async function getCategoryById(

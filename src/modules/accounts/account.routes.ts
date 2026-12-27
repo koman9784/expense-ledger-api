@@ -62,13 +62,13 @@ export async function accountRoutes(app: FastifyInstance) {
 
         const accounts = await getAccounts(
             userId,
-            value.includeInactive,
+            value,
         );
 
 
         return reply.send({
             success: true,
-            data: accounts,
+            ...accounts,
         });
     });
 

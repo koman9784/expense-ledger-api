@@ -1,5 +1,8 @@
 import Joi from "joi";
-import { uuidSchema } from "../../common/validation";
+import {
+    paginationQueryFields,
+    uuidSchema,
+} from "../../common/validation";
 
 export const createCategorySchema = Joi.object({
     name: Joi.string().trim().max(100).required(),
@@ -31,6 +34,7 @@ export const getCategoriesQuerySchema = Joi.object({
         .valid("INCOME", "EXPENSE"),
 
     includeInactive: Joi.boolean().default(false),
+    ...paginationQueryFields(),
 });
 
 export const categoryIdParamSchema = Joi.object({

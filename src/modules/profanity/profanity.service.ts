@@ -2,6 +2,7 @@
 import { AppDataSource } from "../../data-source";
 import { ProfanityTerm } from "../../entities/ProfanityTerm";
 import type { EntityManager } from "typeorm";
+import { createPaginatedResponse } from "../../common/pagination";
 
 const profanityRepository =
     AppDataSource.getRepository(ProfanityTerm);
@@ -53,8 +54,9 @@ export async function createProfanity(
 }
 
 export async function getProfanityList(
-    options: GetProfanityListOptions = {}
+    options: GetProfanityListOptions
 ) {
+    const { page, limit } = options;
     const query = profanityRepository
         .createQueryBuilder("profanity")
         .orderBy("profanity.createdAt", "DESC");
@@ -65,7 +67,12 @@ export async function getProfanityList(
         });
     }
 
-    return query.getMany();
+    const [data, total] = await query
+        .skip((page - 1) * limit)
+        .take(limit)
+        .getManyAndCount();
+
+    return createPaginatedResponse(data, page, limit, total);
 }
 
 export async function getProfanityById(id: string) {
@@ -148,6 +155,8 @@ export interface UpdateProfanityInput {
 
 export interface GetProfanityListOptions {
     includeInactive?: boolean;
+    page: number;
+    limit: number;
 }
 
 function normalizeTerm(term: string): string {

@@ -23,3 +23,8 @@ export interface SummaryFilter {
     startDate?: string;
     endDate?: string;
 }
+
+export interface PaginatedSummaryFilter extends SummaryFilter {
+    page: number;
+    limit: number;
+}
