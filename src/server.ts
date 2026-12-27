@@ -12,6 +12,8 @@ import { transactionRoutes } from "./modules/transactions/transaction.routes";
 import { profanityRoutes } from "./modules/profanity/profanity.routes";
 import multipart from "@fastify/multipart";
 import { transactionAttachmentRoutes } from "./modules/transaction-attachments/transaction-attachment.routes";
+import { summaryRoutes } from "./modules/transactions/summary.routes";
+import { deviceRoutes } from "./modules/auth/device.routes";
 
 const app = Fastify({
     logger: true,
@@ -25,15 +27,19 @@ async function startServer() {
 
         await app.register(cookie);
 
-        await app.register(multipart, {
+        await app.register(multipart, { // Configure multipart file upload limits 1 file, 5 MB each
             limits: {
                 fileSize: 5 * 1024 * 1024, // 5 MB
-                files: 2,
+                files: 1,
             },
         });
 
         await app.register(authRoutes, {
             prefix: "/api/auth",
+        });
+
+        await app.register(deviceRoutes, {
+            prefix: "/api/auth/devices",
         });
 
         await app.register(accountRoutes, {
@@ -48,12 +54,16 @@ async function startServer() {
             prefix: "/api/profanity",
         });
 
-        app.register(transactionAttachmentRoutes, {
+        await app.register(transactionAttachmentRoutes, {
             prefix: "/api/transactions/attachment",
         });
 
         await app.register(transactionRoutes, {
             prefix: "/api/transactions",
+        });
+
+        await app.register(summaryRoutes, {
+            prefix: "/api/transactions/summary",
         });
 
         app.get("/health", async () => {
