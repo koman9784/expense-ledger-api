@@ -71,6 +71,7 @@ export async function authRoutes(app: FastifyInstance) {
                 value.email,
                 value.password,
                 value.deviceId,
+                value.deviceName,
                 {
                     ipAddress: request.ip,
                     userAgent: request.headers["user-agent"],

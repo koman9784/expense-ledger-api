@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { AuthSession } from "../../entities/AuthSession";
 import { AppDataSource } from "../../data-source";
 import { COOKIE_NAME, clearSessionCookie } from "./auth.cookie";
+import { IsNull } from "typeorm";
 
 function rejectInvalidSession(reply: FastifyReply, message: string) {
     clearSessionCookie(reply);
@@ -33,6 +34,7 @@ export async function authPreHandler(
         session = await sessionRepository.findOne({
             where: {
                 tokenHash,
+                revokedAt: IsNull(),
             },
             relations: {
                 user: true,

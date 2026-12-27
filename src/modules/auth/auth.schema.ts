@@ -14,5 +14,7 @@ export const loginSchema = Joi.object({
 
   password: Joi.string().min(1).max(72).required(),
 
-  deviceId: uuidSchema().required()
+  deviceId: uuidSchema().required(),
+
+  deviceName: Joi.string().trim().min(2).max(100).required()
 });

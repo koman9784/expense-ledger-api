@@ -54,6 +54,7 @@ export async function loginUser(
     email: string,
     password: string,
     deviceId: string,
+    deviceName: string,
     meta: {
         ipAddress?: string;
         userAgent?: string;
@@ -87,11 +88,12 @@ export async function loginUser(
     );
 
     await AppDataSource.transaction(async (manager) => {
+        const deviceNameToUse = deviceName ? deviceName : meta.userAgent ?? UNKNOWN_DEVICE_NAME;
         const session = manager.create(AuthSession, {
             userId: user.id,
             tokenHash,
             deviceId,
-            deviceName: meta.userAgent ?? UNKNOWN_DEVICE_NAME,
+            deviceName: deviceNameToUse,
             expiresAt,
             ipAddress: meta.ipAddress ?? null,
         });
@@ -100,7 +102,7 @@ export async function loginUser(
         const device = manager.create(UserDevice, {
             id: deviceId,
             sessionId: session.id,
-            deviceName: meta.userAgent ?? UNKNOWN_DEVICE_NAME,
+            deviceName: deviceNameToUse,
             deviceType: "UNKNOWN",
         });
         await manager.save(device);
