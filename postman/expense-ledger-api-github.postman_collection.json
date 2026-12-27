@@ -1,0 +1,1111 @@
+{
+  "info": {
+    "_postman_id": "720bf195-d2e3-4282-af73-82de760e0501",
+    "name": "expense-ledger-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61050592"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Device",
+          "item": [
+            {
+              "name": "device list",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{localhost}}/auth/devices/list",
+                  "host": [
+                    "{{localhost}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "devices",
+                    "list"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "device detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{localhost}}/auth/devices/detail/db15ff84-3abd-4696-801b-337788b4e188",
+                  "host": [
+                    "{{localhost}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "devices",
+                    "detail",
+                    "db15ff84-3abd-4696-801b-337788b4e188"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "device logout Selected Device Copy 2",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{localhost}}/auth/devices/logout/112e8400-e29b-41d4-a716-446655440000",
+                  "host": [
+                    "{{localhost}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "devices",
+                    "logout",
+                    "112e8400-e29b-41d4-a716-446655440000"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "device Logout All Devices",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{localhost}}/auth/devices/logout-all",
+                  "host": [
+                    "{{localhost}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "devices",
+                    "logout-all"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User2\",\n  \"email\": \"test1@example.com\",\n  \"password\": \"MyPassword123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/auth/register",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/auth/logout",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"MyPassword123\",\n  \"deviceId\": \"112e8400-e29b-41d4-a716-446655440000\",\n  \"deviceName\": \"Chrome on Mac2\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/auth/login",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "auth/me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/auth/me",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Account",
+      "item": [
+        {
+          "name": "account create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"เงินสด\",\n  \"accountType\": \"CASH\",\n  \"initialBalance\": \"5000\",\n  \"currency\": \"THB\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/accounts/create",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "accounts",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "account list",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "session",
+                "value": "f3608130a911302da7366b1c6d53e500f6d1b226b3eb76a0a62e05aa29866f6e"
+              }
+            ],
+            "url": {
+              "raw": "{{localhost}}/accounts/list",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "accounts",
+                "list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "account detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/accounts/detail/ff8b5953-d90b-41ed-b339-1195c75c8953",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "accounts",
+                "detail",
+                "ff8b5953-d90b-41ed-b339-1195c75c8953"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "account update",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"เงินสดก/111\"\n//   \"accountType\": \"CASH\",\n//   \"initialBalance\": 91000\n//   \"currency\": \"THB\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/accounts/update/ff8b5953-d90b-41ed-b339-1195c75c8953",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "accounts",
+                "update",
+                "ff8b5953-d90b-41ed-b339-1195c75c8953"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "account delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/accounts/deactivate/390b18c5-28a6-465f-8483-46193c227859",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "accounts",
+                "deactivate",
+                "390b18c5-28a6-465f-8483-46193c227859"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Category",
+      "item": [
+        {
+          "name": "categories create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "// {\n//   \"name\": \"อาหาร\",\n//   \"transactionType\": \"EXPENSE\",\n//   \"icon\": \"utensils\",\n//   \"color\": \"#FF5733\"\n// }\n\n{\n  \"name\": \"เงินเดือนได้ส่วนตัว\",\n  \"transactionType\": \"INCOME\",\n  \"icon\": \"wallet\",\n  \"color\": \"#22AA66\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/categories/create",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "categories",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "categories list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/categories/list?includeInactive=true&limit=10",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "categories",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "includeInactive",
+                  "value": "true"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "categories list transactionType",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/categories/list?includeInactive=true&transactionType=INCOME",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "categories",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "includeInactive",
+                  "value": "true"
+                },
+                {
+                  "key": "transactionType",
+                  "value": "EXPENSE",
+                  "disabled": true
+                },
+                {
+                  "key": "transactionType",
+                  "value": "INCOME"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "categories detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/categories/detail/59db733d-4e79-4298-adf7-dfbab8bb8013",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "categories",
+                "detail",
+                "59db733d-4e79-4298-adf7-dfbab8bb8013"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "categories update",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"ค่าอาหารและเครื่องดื่ม\",\n  \"icon\": \"utensils\",\n  \"color\": \"#FF9900\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/categories/update/59db733d-4e79-4298-adf7-dfbab8bb8013",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "categories",
+                "update",
+                "59db733d-4e79-4298-adf7-dfbab8bb8013"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "categories deactivate",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/categories/deactivate/59db733d-4e79-4298-adf7-dfbab8bb8013",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "categories",
+                "deactivate",
+                "59db733d-4e79-4298-adf7-dfbab8bb8013"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ProfanityTerm",
+      "item": [
+        {
+          "name": "profanity create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "// {\n//   \"name\": \"อาหาร\",\n//   \"transactionType\": \"EXPENSE\",\n//   \"icon\": \"utensils\",\n//   \"color\": \"#FF5733\"\n// }\n\n{\n  \"term\": \"คำไม่ดี\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/profanity/create",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "profanity",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "profanity list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/profanity/list?includeInactive=true",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "profanity",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "includeInactive",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "profanity listincludeInactive",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/profanity/list?includeInactive=true",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "profanity",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "includeInactive",
+                  "value": "true"
+                },
+                {
+                  "key": "transactionType",
+                  "value": "EXPENSE",
+                  "disabled": true
+                },
+                {
+                  "key": "transactionType",
+                  "value": "INCOME",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "profanity detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/profanity/detail/59db733d-4e79-4298-adf7-dfbab8bb8013",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "profanity",
+                "detail",
+                "59db733d-4e79-4298-adf7-dfbab8bb8013"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "profanity update",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"ค่าอาหารและเครื่องดื่ม\",\n  \"icon\": \"utensils\",\n  \"color\": \"#FF9900\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localhost}}/profanity/update/59db733d-4e79-4298-adf7-dfbab8bb8013",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "profanity",
+                "update",
+                "59db733d-4e79-4298-adf7-dfbab8bb8013"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "profanity deactivate",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/profanity/deactivate/59db733d-4e79-4298-adf7-dfbab8bb8013",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "profanity",
+                "deactivate",
+                "59db733d-4e79-4298-adf7-dfbab8bb8013"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Transaction",
+      "item": [
+        {
+          "name": "transactions create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "accountId",
+                  "value": "4bbed8ee-a983-4fe5-b57c-ac44c7c3e229",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "accountId",
+                  "value": "045a3d0d-83e4-4055-9450-93038ae1d2a2",
+                  "type": "text"
+                },
+                {
+                  "key": "categoryId",
+                  "value": "f6fc8100-193f-4426-beeb-7be2860c23d8",
+                  "type": "text"
+                },
+                {
+                  "key": "transactionType",
+                  "value": "INCOME",
+                  "type": "text"
+                },
+                {
+                  "key": "amount",
+                  "value": "321",
+                  "type": "text"
+                },
+                {
+                  "key": "transactionDate",
+                  "value": "2026-12-27",
+                  "type": "text"
+                },
+                {
+                  "key": "note",
+                  "value": "คำหยาบอาหารกลางวันคำไม่ดีๅๅๅbadword",
+                  "type": "text"
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "/Users/km-bwsps/Downloads/ภาพถ่ายหน้าจอ 2569-12-06 เวลา 21.40.35.jpeg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{localhost}}/transactions/create",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "transactions",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "transactions list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/transactions/list?limit=10&endDate=2026-12-31&page=2",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "transactions",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "transactionType",
+                  "value": "EXPENSE",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "includeDeleted",
+                  "value": "true",
+                  "disabled": true
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-12-31"
+                },
+                {
+                  "key": "startDate",
+                  "value": "2026-12-30",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "transactions list transactionType",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/transactions/list?includeInactive=true&transactionType=INCOME",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "transactions",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "includeInactive",
+                  "value": "true"
+                },
+                {
+                  "key": "transactionType",
+                  "value": "EXPENSE",
+                  "disabled": true
+                },
+                {
+                  "key": "transactionType",
+                  "value": "INCOME"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "transactions detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/transactions/detail/fd9a66d5-c6c9-49a7-94e0-ea82ed8a8b99",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "transactions",
+                "detail",
+                "fd9a66d5-c6c9-49a7-94e0-ea82ed8a8b99"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "transactions update",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "accountId",
+                  "value": "4bbed8ee-a983-4fe5-b57c-ac44c7c3e229",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "categoryId",
+                  "value": "f6fc8100-193f-4426-beeb-7be2860c23d8",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "transactionType",
+                  "value": "INCOME",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "amount",
+                  "value": "3292",
+                  "type": "text"
+                },
+                {
+                  "key": "transactionDate",
+                  "value": "2026-12-29",
+                  "type": "text"
+                },
+                {
+                  "key": "note",
+                  "value": "คำหยาบอาหารกลางวันคำไม่ดีๅๅ--",
+                  "type": "text"
+                },
+                {
+                  "key": "accountId",
+                  "value": "4bbed8ee-a983-4fe5-b57c-ac44c7c3e229",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "categoryId",
+                  "value": "c4005102-5d2d-4f02-8447-e8837fa38acc",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "categoryId",
+                  "value": "f6fc8100-193f-4426-beeb-7be2860c23d8",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "transactionType",
+                  "value": "INCOME",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "removeAttachmentIds",
+                  "value": "[\"8e182d62-eef4-41f4-94ff-ecdca9751f04\"]",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "/Users/km-bwsps/Downloads/เมืองหลัก.jpg"
+                  ],
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{localhost}}/transactions/update/a21784e1-372a-4858-bb8b-77404eeb718b",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "transactions",
+                "update",
+                "a21784e1-372a-4858-bb8b-77404eeb718b"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "transactions restore",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/transactions/restore/ae67aee8-7aee-4814-a852-e02b52cd3834",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "transactions",
+                "restore",
+                "ae67aee8-7aee-4814-a852-e02b52cd3834"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "transactions delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/transactions/delete/49ede8ee-fa2d-49dc-966b-08997a14dac8",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "transactions",
+                "delete",
+                "49ede8ee-fa2d-49dc-966b-08997a14dac8"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Summary",
+      "item": [
+        {
+          "name": "transactions Overview Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/transactions/summary/overview?startDate=2026-12-01&endDate=2026-12-30",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "transactions",
+                "summary",
+                "overview"
+              ],
+              "query": [
+                {
+                  "key": "transactionType",
+                  "value": "EXPENSE",
+                  "disabled": true
+                },
+                {
+                  "key": "includeDeleted",
+                  "value": "true",
+                  "disabled": true
+                },
+                {
+                  "key": "startDate",
+                  "value": "2026-12-30",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "2026",
+                  "disabled": true
+                },
+                {
+                  "key": "month",
+                  "value": "12",
+                  "disabled": true
+                },
+                {
+                  "key": "accountId",
+                  "value": "4bbed8ee-a983-4fe5-b57c-ac44c7c3e229",
+                  "disabled": true
+                },
+                {
+                  "key": "startDate",
+                  "value": "2026-12-01"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-12-30"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "transactions Summary By Day",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/transactions/summary/by-day?year=2026&month=12",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "transactions",
+                "summary",
+                "by-day"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "EXPENSE",
+                  "disabled": true
+                },
+                {
+                  "key": "includeDeleted",
+                  "value": "true",
+                  "disabled": true
+                },
+                {
+                  "key": "startDate",
+                  "value": "2026-12-30",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "2026"
+                },
+                {
+                  "key": "month",
+                  "value": "12"
+                },
+                {
+                  "key": "accountId",
+                  "value": "4bbed8ee-a983-4fe5-b57c-ac44c7c3e229",
+                  "disabled": true
+                },
+                {
+                  "key": "categoryId",
+                  "value": "f6fc8100-193f-4426-beeb-7be2860c23d8",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "transactions Summary By Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localhost}}/transactions/summary/by-category?type=INCOME",
+              "host": [
+                "{{localhost}}"
+              ],
+              "path": [
+                "transactions",
+                "summary",
+                "by-category"
+              ],
+              "query": [
+                {
+                  "key": "transactionType",
+                  "value": "EXPENSE",
+                  "disabled": true
+                },
+                {
+                  "key": "includeDeleted",
+                  "value": "true",
+                  "disabled": true
+                },
+                {
+                  "key": "startDate",
+                  "value": "2026-12-30",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "2026",
+                  "disabled": true
+                },
+                {
+                  "key": "type",
+                  "value": "EXPENSE",
+                  "disabled": true
+                },
+                {
+                  "key": "type",
+                  "value": "INCOME"
+                },
+                {
+                  "key": "accountId",
+                  "value": "4bbed8ee-a983-4fe5-b57c-ac44c7c3e229",
+                  "disabled": true
+                },
+                {
+                  "key": "categoryId",
+                  "value": "f6fc8100-193f-4426-beeb-7be2860c23d8",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "localhost",
+      "value": "http://localhost:3000/api/v1"
+    }
+  ]
+}
