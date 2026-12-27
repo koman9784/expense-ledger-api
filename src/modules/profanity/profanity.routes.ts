@@ -66,7 +66,10 @@ export async function profanityRoutes(
         try {
             const profanityList = await getProfanityList(value);
 
-            return reply.send(profanityList);
+            return reply.send({
+                success: true,
+                ...profanityList
+            });
         } catch (error) {
             return handleProfanityError(error, reply);
         }

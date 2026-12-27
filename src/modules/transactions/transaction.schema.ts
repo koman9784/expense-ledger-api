@@ -1,7 +1,10 @@
 
 
 import Joi from "joi";
-import { uuidSchema } from "../../common/validation";
+import {
+    paginationQueryFields,
+    uuidSchema,
+} from "../../common/validation";
 
 const transactionTypes = ["INCOME", "EXPENSE"];
 
@@ -74,12 +77,7 @@ export const getTransactionsQuerySchema = Joi.object({
     startDate: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/),
     endDate: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/),
 
-    page: Joi.number().integer().min(1).default(1),
-
-    limit: Joi.number()
-        .integer()
-        .valid(10, 20, 50, 100)
-        .default(10),
+    ...paginationQueryFields(),
 }).custom((value, helpers) => {
     if (
         value.startDate &&

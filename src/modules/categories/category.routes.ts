@@ -62,7 +62,10 @@ export async function categoryRoutes(app: FastifyInstance) {
 
         const categories = await getCategories(userId, value);
 
-        return reply.send(categories);
+        return reply.send({
+            success: true,
+            ...categories
+        });
     });
 
     // Get Category by ID
