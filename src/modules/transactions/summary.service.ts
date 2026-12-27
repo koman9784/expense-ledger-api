@@ -157,6 +157,15 @@ export async function getSummaryOverview(
         )
         .getRawOne();
 
+    const transactions = await createSummaryQuery(userId, filter)
+        .leftJoinAndSelect("transaction.account", "account")
+        .leftJoinAndSelect("transaction.category", "category")
+        .leftJoinAndSelect("transaction.attachments", "attachments")
+        .orderBy("transaction.transactionDate", "DESC")
+        .addOrderBy("transaction.createdAt", "DESC")
+        .addOrderBy("transaction.id", "DESC")
+        .getMany();
+
     const totalIncome = Number(result.totalIncome);
     const totalExpense = Number(result.totalExpense);
 
@@ -167,6 +176,7 @@ export async function getSummaryOverview(
         transactionCount: Number(result.transactionCount),
         incomeCount: Number(result.incomeCount),
         expenseCount: Number(result.expenseCount),
+        transactions: transactions.map(formatSummaryTransaction),
     };
 }
 
