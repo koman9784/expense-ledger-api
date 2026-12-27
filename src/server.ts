@@ -34,37 +34,20 @@ async function startServer() {
             },
         });
 
-        await app.register(authRoutes, {
-            prefix: "/api/auth",
-        });
-
-        await app.register(deviceRoutes, {
-            prefix: "/api/auth/devices",
-        });
-
-        await app.register(accountRoutes, {
-            prefix: "/api/accounts",
-        });
-
-        await app.register(categoryRoutes, {
-            prefix: "/api/categories",
-        });
-
-        await app.register(profanityRoutes, {
-            prefix: "/api/profanity",
-        });
-
-        await app.register(transactionAttachmentRoutes, {
-            prefix: "/api/transactions/attachment",
-        });
-
-        await app.register(transactionRoutes, {
-            prefix: "/api/transactions",
-        });
-
-        await app.register(summaryRoutes, {
-            prefix: "/api/transactions/summary",
-        });
+        await app.register(async (v1) => {
+            await v1.register(authRoutes, { prefix: "/auth" });
+            await v1.register(deviceRoutes, { prefix: "/auth/devices" });
+            await v1.register(accountRoutes, { prefix: "/accounts" });
+            await v1.register(categoryRoutes, { prefix: "/categories" });
+            await v1.register(profanityRoutes, { prefix: "/profanity" });
+            await v1.register(transactionAttachmentRoutes, {
+                prefix: "/transactions/attachment",
+            });
+            await v1.register(transactionRoutes, { prefix: "/transactions" });
+            await v1.register(summaryRoutes, {
+                prefix: "/transactions/summary",
+            });
+        }, { prefix: "/api/v1" });
 
         app.get("/health", async () => {
             return {
