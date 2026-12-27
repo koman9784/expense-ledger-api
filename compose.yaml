@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    image: edvisory-be
+    env_file:
+      - .env.local
+    ports:
+      - "3000:3000"
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  uploads:
+    name: edvisory-uploads
